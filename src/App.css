@@ -11,6 +11,13 @@
   font-size: 14px;
 }
 
+.loading-message {
+  text-align: center;
+  padding: 40px;
+  color: #33307d;
+  font-size: 16px;
+}
+
 .App-logo {
   height: 40vmin;
   pointer-events: none;
