@@ -1,70 +1,83 @@
-# Getting Started with Create React App
+# Toureila — Flight Search
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React app that searches and displays one-way flight results using the TripAdvisor Flights API (via RapidAPI).
 
-## Available Scripts
+## Overview
 
-In the project directory, you can run:
+Toureila fetches flight results for a fixed route (Mumbai → Delhi) on page load and renders them as flight cards, converting USD prices to INR using a live exchange rate.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Flight search results rendered as cards (airline, times, duration, stops, price)
+- Handles non-stop, one-stop, and two-stop itineraries
+- Live USD → INR price conversion via exchangerate-api.com
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Screenshots
 
-### `npm test`
+| App (no API key configured) |
+|---|
+| ![App with no results, since no RapidAPI key is configured](docs/images/home.png) |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+See [Known Limitations](#known-limitations) — a valid RapidAPI key is required to see actual flight results.
 
-### `npm run build`
+## Technology Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- React 18, react-app-rewired (for Node polyfills needed by dependencies like `amadeus` and `crypto-browserify`)
+- Axios, Moment.js, currency.js
+- [TripAdvisor Flights API](https://rapidapi.com/DataCrawler/api/tripadvisor16) via RapidAPI
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Local Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone https://github.com/Rockstar100/toureila.git
+cd toureila
+npm install
+cp .env.example .env
+```
 
-### `npm run eject`
+### Environment variables
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Variable | Description |
+|---|---|
+| `REACT_APP_RAPIDAPI_KEY` | RapidAPI key for the TripAdvisor Flights API. Get one at [rapidapi.com](https://rapidapi.com/DataCrawler/api/tripadvisor16). |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Run it
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm start
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## Available Commands
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Command | Description |
+|---|---|
+| `npm start` | Run in development mode |
+| `npm run build` | Build for production |
+| `npm test` | Run tests |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deployment
 
-### Code Splitting
+This is a static frontend and can be deployed to GitHub Pages, Vercel, or Netlify. Set `REACT_APP_RAPIDAPI_KEY` as a build-time environment variable on whichever platform you use — no backend or database required.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Known Limitations
 
-### Analyzing the Bundle Size
+- The route (Mumbai → Delhi) and date are hardcoded in `App.js`; there's no search form to change them.
+- Without a valid `REACT_APP_RAPIDAPI_KEY`, the app shows "0 results" and nothing else.
+- No loading or error UI while the flight search request is in flight or fails.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Future Improvements
 
-### Making a Progressive Web App
+- Add a search form for origin, destination, and date instead of the hardcoded route.
+- Add loading and error states.
+- Move the RapidAPI key usage server-side so it isn't exposed in client-side network requests (currently a browser-side call, which exposes the key to anyone inspecting network traffic even when read from an env var).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## License
 
-### Advanced Configuration
+MIT — see [LICENSE](LICENSE).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Author
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Parveen Jaiswal**
+GitHub: [@Rockstar100](https://github.com/Rockstar100)
