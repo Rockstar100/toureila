@@ -1,0 +1,196 @@
+.container {
+  /* display: flex; */
+  justify-content: center;
+  align-items: center;
+}
+.ccd{
+  position: relative;
+  left: 78px;
+  bottom: 48px;
+}
+.align-top-right {
+  position: absolute !important;
+  top: 43px;
+  right: 10px;
+}
+/* .card-body {
+  flex: 1 1 auto;
+  padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
+  color: var(--bs-card-color);
+  margin: -61px 0px -20px 67px;
+} */
+.card {
+  width: 100%;
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+}
+/* .homeSearchButtonBx {
+  position: relative;
+  top: -97px;
+} */
+.homeSearchButtonBx>button {
+  padding: 10px 30px;
+}
+.btn{    position: relative;
+
+ 
+  background-color: rgb(6, 133, 180);
+}
+.homeSearchButtonBx > button {
+  padding: 10px 50px;
+  /* background: linear-gradient(to right, #4fadfe, #156bf5); */
+  background-color: rgb(8, 176, 237);
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+  border-radius: 30px;
+}
+.card-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.train-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.left-info {
+  flex: 1;
+}
+
+.train-depart-number {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.train-depart-number span {
+  margin-right: 5px;
+}
+
+.right-info {
+  flex: 1;
+  text-align: right;
+
+}
+.train-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left-info,
+.right-info {
+  flex-basis: 50%;
+}
+
+.departure-date,
+.arrival-date {
+  font-size: 12px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.depart-time {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.station-name {
+  font-size: 14px;
+  margin-top: 5px;
+  color: #777;
+}
+
+.jouney-duration {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.jouney-duration-line {
+  border-top: 1px solid #000;
+  flex: 1;
+  margin: 0 5px;
+}
+
+.duration {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.view-routes {
+  font-size: 14px;
+  color: blue;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.view-routes:hover {
+  color: navy;
+}
+.train-icon {
+  color: blue;
+}
+
+
+.cad{
+  position: relative;
+  bottom: 32px;
+}
+
+.leftt{
+  position: relative;
+    left: 82px;
+}
+.rightt{
+  position: relative;
+    right: 116px;
+}
+
+
+.arrival-time {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.dropdown-options {
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.appendLeft10 {
+  margin-left: 10px;
+}
+
+.arrowTab {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-bottom: 1px solid #000;
+  border-right: 1px solid #000;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease;
+}
+
+.downArrowTab {
+  margin-top: 1px;
+}
+
+.active .arrowTab {
+  transform: rotate(45deg);
+}
+
+.route-details {
+  margin-top: 34px;
+  font-size: 14px;
+  color: #777;
+  width: 47vw;
+}

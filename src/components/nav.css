@@ -1,0 +1,15 @@
+.noDecoration{
+   text-decoration: none;
+  
+}
+.Decoration{
+    text-decoration: none;
+    color: rgb(85, 84, 84);
+
+
+   
+ }
+ .Decoration:hover{
+    color: red;
+  
+ }

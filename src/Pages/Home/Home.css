@@ -1,0 +1,466 @@
+.hotelList{
+     justify-content: center;
+    max-width: 1080px;
+    width: 100%;
+
+    margin: 10px 0px 100px 0px;
+
+}
+.custom-suggestions-container {
+    width: 168px !important;
+}
+.homeTop {
+    position: relative;
+    min-height: 80vh;
+    width: 100%;
+    background: linear-gradient(360deg, #144379, #061424);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+}
+
+
+.homeTop>.homeTopCard>.Homeoptions>.optionsInputBx {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx:nth-child(1) input {
+    font-size: 25px;
+    font-weight: 700;
+
+}
+
+
+.homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx:nth-child(1) input {
+    text-align: center;
+    font-size: 25px;
+}
+
+.homeTop>.homeTopCard {
+    position: relative;
+    background: white;
+    width: 80%;
+    padding: 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 10px;
+}
+
+
+
+.homeTop>.homeTopCard>.secondHeader>.iconCard.active {
+    color: royalblue;
+    border-bottom: 2px solid royalblue;
+}
+
+.homeTop>.homeTopCard>.secondHeader>.iconCard {
+    font-size: 20px;
+    text-align: center;
+    padding: 0 5px;
+}
+
+.homeTop>.homeTopCard>.secondHeader>.iconCard>h1 {
+    font-size: 14px;
+}
+
+.flight_noOfTraveller__59r2N {
+    font-weight: 500;
+    color: black;
+    font-size: 21px;
+    padding-left: 6px;
+}
+
+.homeSelect {
+    padding: 26px;
+    cursor: pointer;
+    font-weight: bold;
+    color: rgb(62, 59, 59);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Home Search Input */
+.homeTop>.homeTopCard>.homeInputBx {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px 20px;
+}
+
+.homeTop>.homeTopCard>.homeInputBx>p {
+    padding: 0 20px;
+    font-weight: 500;
+}
+
+.homeTop>.homeTopCard>.homeInputBx>div {
+    display: flex;
+}
+
+.homeTop>.homeTopCard>.homeInputBx>div>.homeInputs {
+    display: flex;
+    font-weight: 600;
+    align-items: center;
+    justify-content: center;
+    align-content: stretch;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    margin: 8px;
+}
+
+.homeTop>.homeTopCard>.homeInputBx>div>.homeInputs input {
+    margin: 0;
+    padding: 10px;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Main Search Input */
+.homeTop>.homeTopCard>.homeMainSearchInput {
+    position: relative;
+
+    display: flex;
+}
+
+.homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx {
+    position: relative;
+    padding: 15px 5px;
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    transition: 0.5s ease;
+}
+
+.homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx:hover {
+    background: rgb(216, 250, 255);
+}
+
+
+.homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx select,
+.homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx input {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border: none;
+    font-size: 18px;
+}
+
+.homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx:nth-child(1) input {
+    font-size: 25px;
+    font-weight: 700;
+    width: 80%;
+
+}
+
+.homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx:nth-child(2) input {
+    font-size: 25px;
+    font-weight: 700;
+
+}
+
+.homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx:last-child input {
+    text-align: center;
+    font-size: 25px;
+}
+
+.homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx>button {
+    position: absolute;
+    right: -18px;
+    top: 25px;
+    padding: 5px 8px;
+    z-index: 12;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    background-color: white;
+    border-radius: 50%;
+}
+
+/* Home Search Button */
+.homeTop>.homeTopCard>.homeSearchButtonBx {
+    position: absolute;
+    bottom: -20px;
+}
+
+.homeTop > .homeTopCard > .homeSearchButtonBx > button {
+    padding: 10px 50px;
+    background: linear-gradient(to right, #4fadfe, #156bf5);
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+    border-radius: 30px;
+  }
+  
+  .homeTop > .homeTopCard > .homeSearchButtonBx > button:disabled {
+    
+    cursor: not-allowed;
+  }
+/* Home Options */
+.homeTop>.homeTopCard>.Homeoptions {
+    position: relative;
+    display: flex;
+    margin-top: 20px;
+    width: 95%;
+    gap: 3px;
+}
+
+.homeTop>.homeTopCard>.Homeoptions>.optionsInputBx {
+    display: flex;
+    gap: 10px;
+    padding: 10px 5px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.homeTop>.homeTopCard>.Homeoptions>.optionsInputBx input {
+    width: 20px;
+}
+
+/* Home Explore */
+.homeTop>.homeExplore {
+    position: absolute;
+    bottom: -30px;
+    background-color: white;
+    display: flex;
+    gap: 20px;
+    border-radius: 30px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.homeTop>.homeExplore>.exploreCard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-right: 1px solid gray;
+    padding: 10px 20px;
+}
+
+.homeTop>.homeExplore>.exploreCard:last-child {
+    border: none;
+}
+
+.homeTop>.homeExplore>.exploreCard>img {
+    width: 30px;
+    height: 30px;
+}
+
+.homeTop>.homeExplore>.exploreCard>p {
+    font-size: 14px;
+}
+
+/* Home Bottom */
+.homeBottom {
+    background-color: #f5f5f5;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.homeBottom>.homeBottomCard {
+    background-color: white;
+    width: 80%;
+    padding: 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.homeBottom>.homeBottomCard>h1 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.homeBottom>.homeBottomCard>p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.homeBottom>.homeBottomCard>.bottomButtons {
+    display: flex;
+    gap: 20px;
+}
+
+.homeBottom>.homeBottomCard>.bottomButtons>button {
+    padding: 10px 30px;
+    background-color: royalblue;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 30px;
+}
+
+.homeBottom>.homeBottomCard>.bottomButtons>button:last-child {
+    background-color: #144379;
+}
+
+.homeBottom>.homeBottomCard>.bottomButtons>button:hover {
+    background-color: #06356d;
+}
+
+.custom-suggestions-container {
+    /* Your existing styles for the suggestions container */
+
+
+
+    .suggestion-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .suggestion-name {
+        font-weight: bold;
+    }
+
+    .suggestion-details {
+        font-size: 0.8em;
+        color: #999;
+    }
+
+    .suggestion-divider {
+        margin-top: 8px;
+        margin-bottom: 8px;
+        border: none;
+
+    }
+}
+
+.custom-suggestions-container {
+    position: absolute;
+    z-index: 9999;
+    background-color: #fff;
+    /* border: 1px solid #ccc; */
+    border-radius: 4px;
+    /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); */
+    margin-top: 4px;
+
+    .suggestion-item {
+        padding: 10px;
+        background-color: #fff;
+
+        cursor: pointer;
+    }
+
+    .suggestion-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .suggestion-name {
+        font-weight: bold;
+        color: darkblue;
+    }
+
+    .suggestion-details {
+        font-size: 0.8em;
+        color: #999;
+    }
+
+    .suggestion-divider {
+        margin-top: 8px;
+        margin-bottom: 8px;
+        border: none;
+        border-top: 1px solid #ccc;
+    }
+
+}
+
+.suggestion-item {
+    list-style-type: none;
+    margin: 0;
+    padding: 8px;
+    cursor: pointer;
+}
+
+ul li {
+    list-style: none;
+    margin: auto;
+   
+
+
+}
+
+ul {
+    margin: 0px;
+    padding: 0px;
+}
+
+.suggestion-item:hover {
+    background-color: #f5f5f5;
+}
+
+@media screen and (max-width: 768px) {
+    .homeTop>.homeTopCard {
+        width: 90%;
+    }
+
+
+    .homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx:nth-child(2) input {
+        width: 100%;
+    }
+
+    .homeTop>.homeTopCard>.homeSearchButtonBx>button {
+        padding: 10px 30px;
+    }
+
+    .homeTop>.homeTopCard>.Homeoptions {
+        flex-direction: column;
+    }
+
+    .homeTop>.homeTopCard>.Homeoptions>.optionsInputBx {
+        flex-direction: column;
+    }
+
+    .homeTop>.homeTopCard>.homeInputBx {
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .homeTop>.homeTopCard {
+        width: 100%;
+        padding: 20px 0;
+    }
+
+    .homeTop>.homeTopCard>.homeMainSearchInput {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .homeTop>.homeTopCard>.homeMainSearchInput>.MainSearchinputBx {
+        width: 90%;
+        margin-bottom: 20px;
+    }
+
+    .homeTop>.homeTopCard>.homeSearchButtonBx {
+        position: static;
+        margin-bottom: 20px;
+    }
+
+    .homeTop>.homeTopCard>.Homeoptions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .homeTop>.homeTopCard>.Homeoptions>.optionsInputBx {
+        margin-bottom: 10px;
+    }
+
+    .homeTop>.homeTopCard>.homeInputBx {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
