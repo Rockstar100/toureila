@@ -1,0 +1,196 @@
+:root {
+
+    --c-white: #fff;
+  
+    --c-black: #1E2235;
+  
+    --c-bg: #f0edff;
+  
+    --c-dark-indigo: #6956b9;
+  
+    --c-low-indigo: #e1dbfe;
+  
+  }
+  
+
+
+  
+  .select-btn {
+  
+    width: 300px;
+  
+    display: flex;
+  
+    overflow: hidden;
+  
+    background: var(--c-low-indigo);
+  
+    color: var(--c-black);
+  
+    padding: 20px;
+    
+    /* margin-top: 3rem; */
+  
+    font-size: 18px;
+  
+    font-weight: 400;
+  
+    border-radius: 8px;
+  
+    align-items: center;
+  
+    cursor: pointer;
+  
+    justify-content: space-between;
+  
+  }
+  
+  .select-menu .select-btn .sBtn-text {
+  
+    font-weight: 430;
+  
+  }
+  
+  .options {
+  
+    position: absolute;
+  
+    width: 300px;
+  
+    color: var(--c-black);
+  
+    overflow: auto;
+  
+    max-height: 350px;
+  
+    padding: 10px;
+  
+    margin-top: 10px;
+  
+    border-radius: 8px;
+  
+    background: var(--c-white);
+  
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  
+    display: none;
+  
+    animation: fadeInDown 0.35s both;
+  
+  }
+  .wor{
+    margin-top: 3rem;
+    color: #f0edff;
+
+  }
+  
+  .options::-webkit-scrollbar {
+  
+    display: none;
+  
+  }
+  
+  .options .option {
+  
+    display: flex;
+  
+    height: 55px;
+  
+    cursor: pointer;
+  
+    font-weight: 400;
+  
+    padding: 0 16px;
+  
+    border-radius: 8px;
+  
+    align-items: center;
+  
+    background: var(--c-white);
+  
+  }
+  
+  .options .option:hover {
+  
+    background: #f2f2f2;
+  
+  }
+  
+  .options .option .option-text {
+  
+    font-size: 18px;
+  
+    color: #333;
+  
+  }
+  
+  .select-btn svg {
+    height: 24px;
+  
+    width: 24px;
+  
+    transition: 0.2s;
+  
+    color: var(--c-dark-indigo);
+  
+  }
+  
+  .active .select-btn svg {
+  
+    transform: rotate(180deg);
+  
+  }
+  
+  .active .options {
+  
+    display: block;
+  
+    opacity: 0;
+  
+    z-index: 10;
+  
+    animation: fadeInUp 0.4s both;
+  
+  }
+  
+  /*Animation for options box fade up-down*/
+  
+  @keyframes fadeInUp {
+  
+    from {
+  
+      transform: translate3d(0, 30px, 0);
+  
+    }
+  
+    to {
+  
+      transform: translate3d(0, 0, 0);
+  
+      opacity: 1;
+  
+    }
+  
+  }
+  
+  @keyframes fadeInDown {
+  
+    from {
+  
+      transform: translate3d(0, 0, 0);
+  
+      opacity: 1;
+  
+    }
+  
+    to {
+  
+      transform: translate3d(0, 20px, 0);
+  
+      opacity: 0;
+  
+    }
+  
+  }
+  
+  /*Filter options selector end*/

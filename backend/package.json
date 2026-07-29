@@ -1,0 +1,24 @@
+{
+  "name": "toureila-backend",
+  "version": "1.0.0",
+  "description": "Express/MongoDB auth API backing the Toureila frontend",
+  "main": "proxy.js",
+  "scripts": {
+    "start": "node proxy.js"
+  },
+  "keywords": [],
+  "author": "Parveen Jaiswal",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.4.0",
+    "bcryptjs": "^2.4.3",
+    "colors": "^1.4.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.1",
+    "mongodb": "^5.7.0",
+    "mongoose": "^7.3.2",
+    "morgan": "^1.10.0"
+  }
+}
