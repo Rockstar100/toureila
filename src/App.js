@@ -2,12 +2,21 @@ import React, { useEffect, useState } from 'react';
 import './App.css';
 import axios from 'axios';
 import FlightResult from './FlightResult';
+import mockFlights from './mockFlights';
 
 function App() {
 
   const [flightData, setFlightData] = useState([]);
+  const [usingSampleData, setUsingSampleData] = useState(false);
+
   useEffect(() => {
     const fetchData = async () => {
+      if (!process.env.REACT_APP_RAPIDAPI_KEY) {
+        setFlightData(mockFlights);
+        setUsingSampleData(true);
+        return;
+      }
+
       const options = {
         method: 'GET',
         url: 'https://tripadvisor16.p.rapidapi.com/api/v1/flights/searchFlights',
@@ -24,17 +33,18 @@ function App() {
           currencyCode: 'USD'
         },
         headers: {
-          'X-RapidAPI-Key': '***REMOVED-SEE-ENV-VAR***',
+          'X-RapidAPI-Key': process.env.REACT_APP_RAPIDAPI_KEY,
           'X-RapidAPI-Host': 'tripadvisor16.p.rapidapi.com'
         }
       };
 
       try {
         const response = await axios.request(options);
-        console.log(response.data.data.flights);
         setFlightData(response.data.data.flights);
       } catch (error) {
         console.error(error);
+        setFlightData(mockFlights);
+        setUsingSampleData(true);
       }
     };
 
@@ -42,11 +52,14 @@ function App() {
   }, []);
 
   return (
-  <>   
- 
-
-<FlightResult flights={flightData} />
-</>
+    <>
+      {usingSampleData && (
+        <p className="sample-data-banner">
+          Showing sample flight data — set REACT_APP_RAPIDAPI_KEY to see live results.
+        </p>
+      )}
+      <FlightResult flights={flightData} />
+    </>
   );
 }
 

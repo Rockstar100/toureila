@@ -1,70 +1,87 @@
-# Getting Started with Create React App
+# Toureila — Flight Search
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React app that searches and displays one-way flight results using the TripAdvisor Flights API (via RapidAPI).
 
-## Available Scripts
+## Overview
 
-In the project directory, you can run:
+Toureila fetches flight results for a fixed route (Mumbai → Delhi) on page load and renders them as flight cards, converting USD prices to INR using a live exchange rate.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Flight search results rendered as cards (airline, times, duration, stops, price)
+- Handles non-stop, one-stop, and two-stop itineraries
+- Live USD → INR price conversion via exchangerate-api.com
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Screenshots
 
-### `npm test`
+| Full results page |
+|---|
+| ![Flight cards showing a non-stop and a one-stop itinerary, rendered with sample data](docs/images/home.png) |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Non-stop itinerary | One-stop itinerary |
+|---|---|
+| ![Close-up of a non-stop flight card with airline, times, duration, and price](docs/images/flight-card-detail.png) | ![Close-up of a one-stop flight card showing the connecting airport](docs/images/one-stop-flight.png) |
 
-### `npm run build`
+Without a `REACT_APP_RAPIDAPI_KEY`, or if the live API call fails, the app falls back to bundled sample flight data (clearly labeled with the banner shown above) instead of showing an empty screen — see [Known Limitations](#known-limitations).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Technology Stack
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- React 18, react-app-rewired (for Node polyfills needed by dependencies like `amadeus` and `crypto-browserify`)
+- Axios, Moment.js, currency.js
+- [TripAdvisor Flights API](https://rapidapi.com/DataCrawler/api/tripadvisor16) via RapidAPI
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Local Installation
 
-### `npm run eject`
+```bash
+git clone https://github.com/Rockstar100/toureila.git
+cd toureila
+npm install
+cp .env.example .env
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Environment variables
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Variable | Description |
+|---|---|
+| `REACT_APP_RAPIDAPI_KEY` | RapidAPI key for the TripAdvisor Flights API. Get one at [rapidapi.com](https://rapidapi.com/DataCrawler/api/tripadvisor16). |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Run it
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm start
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000).
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Available Commands
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Command | Description |
+|---|---|
+| `npm start` | Run in development mode |
+| `npm run build` | Build for production |
+| `npm test` | Run tests |
 
-### Code Splitting
+## Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+This is a static frontend and can be deployed to GitHub Pages, Vercel, or Netlify. Set `REACT_APP_RAPIDAPI_KEY` as a build-time environment variable on whichever platform you use — no backend or database required.
 
-### Analyzing the Bundle Size
+## Known Limitations
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- The route (Mumbai → Delhi) and date are hardcoded in `App.js`; there's no search form to change them.
+- Without a valid `REACT_APP_RAPIDAPI_KEY` (or if the live API call errors), the app shows bundled sample data (`src/mockFlights.js`) instead of real search results, with a visible banner noting this.
+- No loading UI while the flight search request is in flight.
 
-### Making a Progressive Web App
+## Future Improvements
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Add a search form for origin, destination, and date instead of the hardcoded route.
+- Add loading and error states.
+- Move the RapidAPI key usage server-side so it isn't exposed in client-side network requests (currently a browser-side call, which exposes the key to anyone inspecting network traffic even when read from an env var).
 
-### Advanced Configuration
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+MIT — see [LICENSE](LICENSE).
 
-### Deployment
+## Author
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Parveen Jaiswal**
+GitHub: [@Rockstar100](https://github.com/Rockstar100)

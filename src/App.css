@@ -2,6 +2,15 @@
   text-align: center;
 }
 
+.sample-data-banner {
+  background-color: #fff3cd;
+  color: #664d03;
+  text-align: center;
+  padding: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+
 .App-logo {
   height: 40vmin;
   pointer-events: none;
