@@ -4,19 +4,21 @@ A React app that searches and displays one-way flight results using the TripAdvi
 
 ## Overview
 
-Toureila fetches flight results for a fixed route (Mumbai → Delhi) on page load and renders them as flight cards, converting USD prices to INR using a live exchange rate.
+Toureila lets you search a one-way flight by origin, destination, and departure date, then renders the results as flight cards, converting USD prices to INR using a live exchange rate.
 
 ## Features
 
+- Search form for origin, destination, and departure date
 - Flight search results rendered as cards (airline, times, duration, stops, price)
 - Handles non-stop, one-stop, and two-stop itineraries
 - Live USD → INR price conversion via exchangerate-api.com
+- Loading state while a search is in flight
 
 ## Screenshots
 
-| Full results page |
+| Search form + results |
 |---|
-| ![Flight cards showing a non-stop and a one-stop itinerary, rendered with sample data](docs/images/home.png) |
+| ![Search form with From/To/date fields, plus flight cards showing a non-stop and a one-stop itinerary](docs/images/search-form.png) |
 
 | Non-stop itinerary | One-stop itinerary |
 |---|---|
@@ -51,7 +53,7 @@ cp .env.example .env
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000), fill in the From/To/date fields, and click "Search flights".
 
 ## Available Commands
 
@@ -67,15 +69,13 @@ This is a static frontend and can be deployed to GitHub Pages, Vercel, or Netlif
 
 ## Known Limitations
 
-- The route (Mumbai → Delhi) and date are hardcoded in `App.js`; there's no search form to change them.
-- Without a valid `REACT_APP_RAPIDAPI_KEY` (or if the live API call errors), the app shows bundled sample data (`src/mockFlights.js`) instead of real search results, with a visible banner noting this.
-- No loading UI while the flight search request is in flight.
+- Without a valid `REACT_APP_RAPIDAPI_KEY` (or if the live API call errors), the app shows bundled sample data (`src/mockFlights.js`) regardless of the search form's values, with a visible banner noting this — the mock dataset doesn't respond to the entered origin/destination.
+- The RapidAPI key is used directly from the browser, which exposes it to anyone inspecting network requests even when read from an env var.
 
 ## Future Improvements
 
-- Add a search form for origin, destination, and date instead of the hardcoded route.
-- Add loading and error states.
-- Move the RapidAPI key usage server-side so it isn't exposed in client-side network requests (currently a browser-side call, which exposes the key to anyone inspecting network traffic even when read from an env var).
+- Move the RapidAPI key usage server-side so it isn't exposed in client-side network requests.
+- Add error messaging in the UI (currently only logged to the console) when a live search fails outright.
 
 ## License
 
