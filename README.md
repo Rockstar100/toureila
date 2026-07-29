@@ -14,11 +14,11 @@ Toureila fetches flight results for a fixed route (Mumbai → Delhi) on page loa
 
 ## Screenshots
 
-| App (no API key configured) |
+| Flight results (sample data) |
 |---|
-| ![App with no results, since no RapidAPI key is configured](docs/images/home.png) |
+| ![Flight cards showing a non-stop and a one-stop itinerary, rendered with sample data](docs/images/home.png) |
 
-See [Known Limitations](#known-limitations) — a valid RapidAPI key is required to see actual flight results.
+Without a `REACT_APP_RAPIDAPI_KEY`, or if the live API call fails, the app falls back to bundled sample flight data (clearly labeled with a banner) instead of showing an empty screen — see [Known Limitations](#known-limitations).
 
 ## Technology Stack
 
@@ -64,8 +64,8 @@ This is a static frontend and can be deployed to GitHub Pages, Vercel, or Netlif
 ## Known Limitations
 
 - The route (Mumbai → Delhi) and date are hardcoded in `App.js`; there's no search form to change them.
-- Without a valid `REACT_APP_RAPIDAPI_KEY`, the app shows "0 results" and nothing else.
-- No loading or error UI while the flight search request is in flight or fails.
+- Without a valid `REACT_APP_RAPIDAPI_KEY` (or if the live API call errors), the app shows bundled sample data (`src/mockFlights.js`) instead of real search results, with a visible banner noting this.
+- No loading UI while the flight search request is in flight.
 
 ## Future Improvements
 
