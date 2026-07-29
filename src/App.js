@@ -24,7 +24,7 @@ function App() {
           currencyCode: 'USD'
         },
         headers: {
-          'X-RapidAPI-Key': '***REMOVED-SEE-ENV-VAR***',
+          'X-RapidAPI-Key': process.env.REACT_APP_RAPIDAPI_KEY,
           'X-RapidAPI-Host': 'tripadvisor16.p.rapidapi.com'
         }
       };
