@@ -14,11 +14,15 @@ Toureila fetches flight results for a fixed route (Mumbai → Delhi) on page loa
 
 ## Screenshots
 
-| Flight results (sample data) |
+| Full results page |
 |---|
 | ![Flight cards showing a non-stop and a one-stop itinerary, rendered with sample data](docs/images/home.png) |
 
-Without a `REACT_APP_RAPIDAPI_KEY`, or if the live API call fails, the app falls back to bundled sample flight data (clearly labeled with a banner) instead of showing an empty screen — see [Known Limitations](#known-limitations).
+| Non-stop itinerary | One-stop itinerary |
+|---|---|
+| ![Close-up of a non-stop flight card with airline, times, duration, and price](docs/images/flight-card-detail.png) | ![Close-up of a one-stop flight card showing the connecting airport](docs/images/one-stop-flight.png) |
+
+Without a `REACT_APP_RAPIDAPI_KEY`, or if the live API call fails, the app falls back to bundled sample flight data (clearly labeled with the banner shown above) instead of showing an empty screen — see [Known Limitations](#known-limitations).
 
 ## Technology Stack
 
