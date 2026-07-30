@@ -7,7 +7,6 @@ A React travel booking site — flight search, hotel search, and train lookup, b
 ## Overview
 
 Toureila is a multi-service travel booking front end. The flight search, hotel search, and Indian train status lookup are functional and wired to real third-party APIs (TripAdvisor Flights via RapidAPI, and an Indian Railway API through the bundled proxy backend). User accounts (register/login) are backed by a real Express + MongoDB API with JWT auth and bcrypt-hashed passwords. Buses, Cabs, Visa, and Charter Flights appear in the navigation as planned sections but aren't implemented yet.
-
 ## Features
 
 - **Flight search** — one-way/round-trip toggle, traveller count, fare-type selection (Regular, Armed Forces, Student, Senior Citizen, Doctor & Nurse, Double Seat), results as flight cards with live USD→INR conversion
